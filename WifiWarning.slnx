@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WifiWarning.App/WifiWarning.App.csproj" />
+    <Project Path="src/WifiWarning.Core/WifiWarning.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WifiWarning.Core.Tests/WifiWarning.Core.Tests.csproj" />
+  </Folder>
+</Solution>

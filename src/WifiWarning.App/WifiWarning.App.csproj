@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is pulled in purely for NotifyIcon and Screen; WPF has no tray-icon primitive. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>WifiWarning</AssemblyName>
+    <RootNamespace>WifiWarning.App</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WFO0003 tells WinForms apps to set DPI mode via ApplicationConfiguration instead of
+         the manifest. This is a WPF app that only borrows NotifyIcon; WPF reads its DPI
+         awareness from the manifest and nowhere else, so the manifest entry has to stay. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WifiWarning.Core\WifiWarning.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+# Normalise to LF in the repository. eol=crlf is set explicitly rather than left to "native"
+# because core.autocrlf is false on the timing laptop — without it, checkouts would keep
+# whatever line endings happened to be committed.
+* text=auto eol=crlf
+
+# Source
+*.cs        text diff=csharp
+*.csproj    text
+*.slnx      text
+*.props     text
+*.targets   text
+*.config    text
+*.json      text
+*.xaml      text
+*.manifest  text
+*.md        text
+*.gitignore text
+*.gitattributes text
+
+# Scripts keep the endings their interpreters expect
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh  text eol=lf
+
+# Binary — never diff, never munge
+*.ico  binary
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.dll  binary
+*.exe  binary
+*.pdb  binary
+*.snk  binary
+*.zip  binary
