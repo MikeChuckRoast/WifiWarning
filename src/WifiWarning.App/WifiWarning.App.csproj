@@ -12,6 +12,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>WifiWarning</AssemblyName>
+    <Version>1.1.0</Version>
     <RootNamespace>WifiWarning.App</RootNamespace>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

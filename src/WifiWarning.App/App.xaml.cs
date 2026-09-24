@@ -22,6 +22,7 @@ public partial class App : System.Windows.Application
     private DispatcherTimer? _snoozeTimer;
     private readonly List<BannerWindow> _banners = new();
     private bool _preflightOpen;
+    private bool _snoozeDialogOpen;
     private DateTime? _testBannerUntil;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -48,6 +49,7 @@ public partial class App : System.Windows.Application
 
         _tray = new TrayIconController(_config);
         _tray.SnoozeRequested += OnSnoozeRequested;
+        _tray.CustomSnoozeRequested += OnCustomSnoozeRequested;
         _tray.OpenConfigRequested += OnOpenConfigRequested;
         _tray.DiagnosticsRequested += (_, _) => RunDiagnostics();
         _tray.TestBannerRequested += (_, _) => ShowTestBanner();
@@ -253,6 +255,31 @@ public partial class App : System.Windows.Application
         {
             _snooze.Snooze(TimeSpan.FromMinutes(_config.SnoozeMinutes));
             ApplyCurrentState();
+        });
+
+    private void OnCustomSnoozeRequested(object? sender, EventArgs e) =>
+        Dispatcher.Invoke(() =>
+        {
+            if (_snoozeDialogOpen)
+            {
+                return;
+            }
+
+            _snoozeDialogOpen = true;
+
+            try
+            {
+                var dialog = new SnoozeWindow(_config.SnoozeMinutes);
+                if (dialog.ShowDialog() == true && dialog.Duration is { } duration)
+                {
+                    _snooze.Snooze(duration);
+                    ApplyCurrentState();
+                }
+            }
+            finally
+            {
+                _snoozeDialogOpen = false;
+            }
         });
 
     /// <summary>

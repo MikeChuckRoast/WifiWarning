@@ -80,7 +80,7 @@ Both are also on the tray menu.
 | `BannerOnAllMonitors` | `false` | |
 | `AdapterPollSeconds` | `3` | |
 | `ProcessPollSeconds` | `2` | |
-| `SnoozeMinutes` | `15` | |
+| `SnoozeMinutes` | `15` | Tray **Snooze** length; also pre-fills **Snooze for...** (1–1440 minutes) |
 
 A blank string in `ExcludedAdapterPatterns` is ignored rather than matching every adapter —
 that would silence the app permanently, which is the worst failure available to it.
@@ -102,7 +102,7 @@ Tray → **Start with Windows** writes to `HKCU\...\CurrentVersion\Run`. No elev
 ```
 src/WifiWarning.Core    detection + rules, no UI, fully unit-tested
 src/WifiWarning.App     WPF banner, dialog, tray icon
-tests                   80 tests
+tests                   92 tests
 ```
 
 `AdapterEvaluator` is deliberately pure — no I/O, no clock, no statics. Every rule that decides

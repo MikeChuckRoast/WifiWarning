@@ -17,6 +17,7 @@ internal sealed class TrayIconController : IDisposable
 {
     private readonly WinForms.NotifyIcon _icon;
     private readonly WinForms.ToolStripMenuItem _snoozeItem;
+    private readonly WinForms.ToolStripMenuItem _customSnoozeItem;
     private readonly WinForms.ToolStripMenuItem _autoStartItem;
     private readonly List<IntPtr> _iconHandles = new();
     private readonly Icon _clearIcon;
@@ -34,6 +35,9 @@ internal sealed class TrayIconController : IDisposable
 
         _snoozeItem = new WinForms.ToolStripMenuItem($"Snooze {config.SnoozeMinutes} minutes");
         _snoozeItem.Click += (_, _) => SnoozeRequested?.Invoke(this, EventArgs.Empty);
+
+        _customSnoozeItem = new WinForms.ToolStripMenuItem("Snooze for...");
+        _customSnoozeItem.Click += (_, _) => CustomSnoozeRequested?.Invoke(this, EventArgs.Empty);
 
         _autoStartItem = new WinForms.ToolStripMenuItem("Start with Windows")
         {
@@ -56,6 +60,7 @@ internal sealed class TrayIconController : IDisposable
 
         var menu = new WinForms.ContextMenuStrip();
         menu.Items.Add(_snoozeItem);
+        menu.Items.Add(_customSnoozeItem);
         menu.Items.Add(_autoStartItem);
         menu.Items.Add(new WinForms.ToolStripSeparator());
         menu.Items.Add(openConfig);
@@ -74,6 +79,8 @@ internal sealed class TrayIconController : IDisposable
     }
 
     internal event EventHandler? SnoozeRequested;
+
+    internal event EventHandler? CustomSnoozeRequested;
 
     internal event EventHandler? OpenConfigRequested;
 
@@ -104,6 +111,7 @@ internal sealed class TrayIconController : IDisposable
         // NotifyIcon.Text throws above 63 characters.
         _icon.Text = text.Length > 63 ? text[..63] : text;
         _snoozeItem.Enabled = result.Level != WarningLevel.None;
+        _customSnoozeItem.Enabled = _snoozeItem.Enabled;
     }
 
     internal void ShowFault(string message)
