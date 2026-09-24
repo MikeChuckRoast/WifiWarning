@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch WifiWarning",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/WifiWarning.App/bin/Debug/net10.0-windows/WifiWarning.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/WifiWarning.App/bin/Debug/net10.0-windows",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Attach to WifiWarning",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "WifiWarning.exe"
+    }
+  ]
+}
